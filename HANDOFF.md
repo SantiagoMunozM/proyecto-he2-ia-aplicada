@@ -9,47 +9,32 @@ estamos y qué sigue.
 <!-- Una sola tarea concreta, con el script o archivo que debe producirse y
      cómo se sabe que quedó terminada. Se reescribe al cerrar cada sesión. -->
 
-**Objetivo:** hacer un borrador de presentación con los resultados de aprendizaje
-profundo y texto (pasos 1, 2, 3 y 5 del plan de
-`05_Notas/alternativas_aprendizaje_profundo_descripcion.md`), para la presentación de
-avance. Debe producirse `04_Presentaciones/borrador_aprendizaje_profundo.md`, con una
-sección por diapositiva: mensaje, figura o tabla de `03_Resultados/` que la sustenta (ruta)
-y notas del expositor. Luego se lleva a la presentación de Canva. Las diapositivas mínimas
-son:
+**Objetivo:** escribir el documento final del entregable a partir del `README.md`, que ya
+sigue el orden de la hoja "Entregable final" de `../Rubrica_Proyecto_Final.xlsx`. Debe
+producirse el documento (formato por definir con el equipo) con un resumen ejecutivo para
+lectores no técnicos y una sección por criterio de la rúbrica: planteamiento (con el
+cliente), datos y metodología, resultados e interpretación económica con la recomendación,
+evaluación de impacto y monitoreo, IA responsable (con la declaración de uso de IA), y
+código y documentación (enlace al repo en `v1.0`).
 
-- por qué la descripción (estructura de los datos) y cómo se evitó la fuga del precio
-  (`09_enmascaramiento.csv`);
-- qué se estimó: palabras clave, TF-IDF, vectores e5 con RF y MLP híbrido, con su pareja
-  sin texto;
-- todas las variantes contra la línea base (`13_rmse_todas_variantes.png`,
-  `13_comparacion_modelos.csv`);
-- errores y sesgos por estrato y la ablación sin estrato ni localidad
-  (`13_mape_estrato_texto.png`, `13_sesgo_estrato_texto.png`, `13_resumen_sesgos.csv`);
-- obstáculos (tiempo de cómputo, ruido entre folds) y el paso siguiente (extracción con
-  LLM).
-
-**Criterio de terminado:** el archivo existe, cada cifra citada apunta a una tabla o figura
-de `03_Resultados/` (ningún número escrito a mano sin fuente), cada criterio de la rúbrica
-del avance (`../Rubrica_Presentacion_Avance.xlsx`) que toca el aprendizaje profundo tiene al
-menos una diapositiva, y el texto no emite juicios de "bueno" o "malo" sobre los resultados.
+**Criterio de terminado:** cada criterio de la hoja 2 de la rúbrica tiene su sección; cada
+cifra apunta a una tabla o figura de `03_Resultados/` (mapa en la sección 9 del README);
+tablas y figuras con fuente; el texto no emite juicios de "bueno" o "malo" sin sustento en
+las métricas.
 
 **Bloqueos / preguntas abiertas:**
 
-- Confirmar con el equipo:
-  - las librerías nuevas, `torch` y `sentence-transformers`;
-  - si se enmascaran los nombres de barrio en `descripcion`;
-  - el uso de `cross_validate` y `GridSearchCV`;
-  - la eliminación de anuncios repetidos;
-  - el umbral de 30 viviendas en prueba para interpretar un grupo (estrato 1 tiene 16).
-- Paso 4 (extracción con LLM, `12_texto_llm.py`): decidir proveedor, presupuesto y SDK, y
-  quién etiqueta a mano las 200 descripciones de validación. ¿Entra en la presentación como
-  propuesta o con resultados?
-- Actualizar las cifras † de la nota de alternativas: dice 1,190 descripciones con el precio
-  literal y la corrida da 1,057.
-- Siguen abiertos de antes:
-  - la revisión completa contra la rúbrica (`05_Notas/revision_resultados_avance.md`);
-  - roles y correos de Maria Paula Rivera y Angelo Di Marco en `CLAUDE.md`;
-  - la bitácora del commit `bd96c50`.
+- Definir el cliente y la decisión que informa el modelo (el README lo deja por fuera a
+  propósito).
+- Elegir el modelo que se recomienda a partir de `13_comparacion_modelos.csv` y escribir la
+  recomendación, con las condiciones en que conviene o no usarlo.
+- Indicadores de monitoreo y señales de reentrenamiento: solo existe el diseño A/B
+  (`05_diseno_ab.csv`).
+- Siguen sin confirmar con el equipo: `torch` y `sentence-transformers`, los barrios sin
+  enmascarar en `descripcion`, `cross_validate` y `GridSearchCV`, la eliminación de
+  repetidos y el umbral de 30 viviendas por grupo.
+- Roles y correos de Maria Paula Rivera y Angelo Di Marco en `CLAUDE.md`; bitácora del
+  commit `bd96c50`.
 
 ## Estado actual
 
@@ -77,7 +62,7 @@ menos una diapositiva, y el texto no emite juicios de "bueno" o "malo" sobre los
   `GridSearchCV` para RF y XGBoost en niveles). El RF elige `min_samples_leaf=1` y
   `max_features` 0.5 (log) y 0.33 (niveles). Reporta RMSE y MAPE en entrenamiento, CV y
   prueba, importancia de variables y errores por estrato y localidad. Tablas y figuras
-  `04_*`. Tarda unos 27 min.
+  `04_*`. Tarda entre 15 y 27 min.
 - `02_Scripts/05_analisis_errores_impacto.py`: compara la línea base con el RF por
   estrato y localidad, costo esperado para comprador y vendedor, dimensionamiento de la
   prueba A/B del error de precio y sensibilidad a gemelos. Tablas y figuras `05_*`.
@@ -95,14 +80,19 @@ menos una diapositiva, y el texto no emite juicios de "bueno" o "malo" sobre los
     base; calcularlos tarda unos 14 min.
   - `11_modelos_texto.py`: RF con palabras clave, con PCA de TF-IDF y con PCA de e5;
     Ridge con TF-IDF; y MLP híbrido en PyTorch. Cada variante tiene su pareja sin texto, en
-    log y en niveles, con ablación sin estrato ni localidad. Tablas `11_*`. Tarda unos
-    33 min.
+    log y en niveles, con ablación sin estrato ni localidad. Tablas `11_*`. Tarda entre 33
+    y 67 min.
 - `02_Scripts/13_comparacion_final.py`: las 15 variantes contra la línea base en
   `13_comparacion_modelos.csv`, resumen de sesgos por estrato y localidad y tres figuras
-  `13_*` para la presentación. El número 12 está reservado para la extracción con LLM
-  (paso 4), que no existe todavía.
-- `00_main.py` corre en orden todos los scripts numerados; la corrida completa de 01 a 11
-  está verificada (2026-11-09, 60 min, sin errores).
+  `13_*` para la presentación. La extracción con LLM (paso 4, `12_`) se declaró no
+  implementada.
+- `00_main.py` corre en orden todos los scripts numerados. Verificado el 2026-12-01 en un
+  clon limpio con entorno nuevo: 83 min, sin errores, tablas iguales a las versionadas
+  (diferencia relativa máxima de 1e-11 fuera de las columnas de tiempo) y figuras
+  idénticas.
+- `README.md` final: problema, datos, metodología, cambios frente a la propuesta,
+  limitaciones, IA responsable, uso de IA, reproducción y mapa de salidas, sin cifras de
+  resultados ni cliente. Repositorio cerrado con el tag `v1.0`.
 - `requirements.txt` fija el entorno (Python 3.13, con `torch` y `sentence-transformers`;
   `.venv/` local no versionado).
 - Presentación de avance en Canva y su PDF en `04_Presentaciones/`, con las cifras de la
@@ -114,6 +104,16 @@ menos una diapositiva, y el texto no emite juicios de "bueno" o "malo" sobre los
 
 <!-- Una entrada por sesión, la más reciente arriba. Tres a cinco líneas:
      qué se hizo y enlace a la bitácora. -->
+
+### 2026-12-01: README final, verificación en clon limpio y cierre del repositorio
+
+- Santiago Muñoz (inferido del usuario de git). Se reescribió `README.md` siguiendo la
+  rúbrica del entregable final, como base del documento, sin resultados ni cliente.
+- `00_main.py` corrió completo en un clon limpio (83 min); las tablas coinciden con las
+  versionadas. El paso 12 (LLM) se declaró no implementado.
+- El objetivo anterior (borrador de la presentación de texto) ya estaba en el repo; el
+  siguiente es el documento final.
+- Bitácora: [2026-12-01_cierre-repositorio.md](06_Bitacoras/2026-12-01_cierre-repositorio.md)
 
 ### 2026-11-09: modelos de texto con la descripción y comparación final
 

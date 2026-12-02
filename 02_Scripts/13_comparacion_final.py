@@ -6,9 +6,10 @@ Comparación final de todos los modelos (paso 5 de la sección 7 de
 variantes con texto de 11, todas contra la línea base lineal, con el resumen de sesgos por
 estrato y localidad para la sección de IA responsable. No estima nada: solo lee tablas.
 
-El número 12 queda para 12_texto_llm.py (paso 4, extracción con LLM). Si ese script existe y
-deja sus tablas 12_metricas_modelos_llm.csv, 12_errores_por_estrato.csv y
-12_errores_por_localidad.csv con las mismas columnas que las de 11, entran aquí sin cambios.
+El número 12 corresponde a 12_texto_llm.py (paso 4, extracción con LLM), que no se implementó
+(ver README, "Cambios frente a la propuesta inicial"). Si ese script se agrega y deja sus
+tablas 12_metricas_modelos_llm.csv, 12_errores_por_estrato.csv y 12_errores_por_localidad.csv
+con las mismas columnas que las de 11, entran aquí sin cambios.
 
 Insumos (03_Resultados/Tablas/):
     04_metricas_modelos.csv, 04_errores_por_estrato.csv, 04_errores_por_localidad.csv
