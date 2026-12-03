@@ -358,6 +358,7 @@ y sobrescriben sus salidas en cada corrida.
 | 10 | `10_texto_embeddings.py` | Vectores e5 de cada descripción (no recalcula si ya coinciden) | `embeddings_e5_base.npz`, `10_*.csv` | ≈ 14 min si recalcula |
 | 11 | `11_modelos_texto.py` | Variantes con texto y sus parejas sin texto, con ablación | `11_*.csv` | 33 a 67 min |
 | 13 | `13_comparacion_final.py` | Todas las variantes contra la línea base y resumen de sesgos | `13_*.csv`, `13_*.png` | < 1 min |
+| 14 | `14_figuras_informe.py` | Figuras del informe final (fondo blanco, paleta sobria) a partir de las tablas de 05 y 13 | `14_*.png` | < 1 min |
 
 Las salidas de tablas van a `03_Resultados/Tablas/` y las de figuras a
 `03_Resultados/Figuras/`, con el prefijo del script que las produce.
